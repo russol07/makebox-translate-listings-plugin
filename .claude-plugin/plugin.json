@@ -1,0 +1,29 @@
+{
+  "name": "makebox-translate-listings",
+  "displayName": "Translate Listings for Etsy",
+  "version": "0.1.0",
+  "description": "Translate Etsy listings for buyers abroad: read the title, description and 13 tags side by side in German, French, Spanish and other languages, correct any line, then approve what goes to your shop.",
+  "author": {
+    "name": "MakeBox AI",
+    "email": "sales@makebox.ai",
+    "url": "https://makebox.ai"
+  },
+  "homepage": "https://makebox.ai/etsy-mcp",
+  "repository": "https://github.com/russol07/makebox-translate-listings-plugin",
+  "license": "LicenseRef-MakeBox-Proprietary",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://makebox.ai/privacy",
+  "termsOfServiceUrl": "https://makebox.ai/terms",
+  "supportUrl": "https://makebox.ai/contact",
+  "keywords": [
+    "translate etsy listing",
+    "etsy translation",
+    "etsy languages",
+    "etsy german",
+    "etsy french",
+    "etsy international",
+    "etsy tags",
+    "etsy listing",
+    "makebox"
+  ]
+}

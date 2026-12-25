@@ -1,0 +1,249 @@
+<!doctype html> <meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Translation review</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --a: #8a3fa0;
+    --bg: light-dark(#fff, #1c1c1b);
+    --ink: light-dark(#1a1917, #f2f1ee);
+    --mute: light-dark(#66635d, #b3b0a9);
+    --line: light-dark(#e3e0d9, #3b3a38);
+    --soft: light-dark(#f7f6f3, #282726);
+    --d: light-dark(#8a3fa0, #cf8be2);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      15px/1.5 system-ui,
+      sans-serif;
+  }
+  main {
+    max-width: 760px;
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  h1 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0;
+  }
+  .m {
+    color: var(--mute);
+    font-size: 14px;
+  }
+  .r {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  button {
+    font:
+      600 15px system-ui,
+      sans-serif;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.go {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  button[aria-pressed="true"] {
+    border-color: var(--d);
+    box-shadow: inset 0 0 0 1px var(--d);
+  }
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--d);
+    outline-offset: 2px;
+  }
+  .t {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 14px;
+  }
+  .t b {
+    font-weight: 500;
+    color: var(--mute);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    margin-top: 12px;
+    padding: 10px;
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: inherit;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .two > section {
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .two h1 {
+    font-size: 17px;
+    margin: 4px 0 8px;
+  }
+  .d {
+    white-space: pre-wrap;
+    font-size: 14px;
+    max-height: 240px;
+    overflow: auto;
+  }
+  .bad {
+    border-color: #d33;
+    color: #d33;
+  }
+</style>
+<main>
+  <div class="r" id="sw" style="margin-top: 0"></div>
+  <div class="two" id="two"></div>
+  <div class="r" id="act"></div>
+  <p class="m" id="say" role="status" style="margin-top: 10px"></p>
+</main>
+<script>
+  {
+    const D = /*DATA*/ {
+      "source": {
+        "code": "en",
+        "name": "English",
+        "title": "Speckled Stoneware Mug, 12 oz",
+        "description": "Holds 12 oz.",
+        "tags": ["stoneware mug", "coffee mug gift"]
+      },
+      "versions": [
+        {
+          "code": "de",
+          "name": "German",
+          "title": "Gesprenkelte Steinzeugtasse, 12 oz",
+          "description": "Fasst 12 oz.",
+          "tags": ["steinzeug tasse", "kaffeetasse geschenk"]
+        }
+      ],
+      "labels": {
+        "note": "Nothing in your shop changes until you confirm in the chat.",
+        "sent": "Your choice is in the message box. Send it to continue.",
+        "copied": "Copied. Paste it into the chat.",
+        "copyThis": "Copy this text into the chat.",
+        "use": "Choose this version",
+        "change": "Correct a line",
+        "changeMsg": "I want to correct this translation",
+        "tags": "tags",
+        "long": "over 20 characters"
+      }
+    } /*END*/;
+    const $ = (s) => document.querySelector(s),
+      el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      },
+      n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+    const send = async (t, only) => {
+      const s = $("#say");
+      if (!only && typeof sendPrompt === "function") {
+        sendPrompt(t);
+        s.textContent = D.labels.sent;
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(t);
+        s.textContent = D.labels.copied;
+      } catch {
+        let a = $("textarea");
+        if (!a) {
+          a = el("textarea");
+          a.setAttribute("aria-label", D.labels.copyThis);
+          s.after(a);
+        }
+        a.value = t;
+        a.select();
+        s.textContent = D.labels.copyThis;
+      }
+    };
+    const btn = (x, f, go) => {
+      const b = el("button", go ? "go" : "", x);
+      b.type = "button";
+      b.onclick = f;
+      return b;
+    };
+    const L = D.labels;
+    let k = 0;
+    const card = (v) => {
+      const s = el("section");
+      s.lang = v.code;
+      const bad = v.tags.filter((t) => [...t].length > 20).length,
+        g = el("div", "r");
+      g.append(
+        ...v.tags.map((t) => {
+          const e = el("span", "t" + ([...t].length > 20 ? " bad" : ""), t);
+          e.append(el("b", "", [...t].length));
+          return e;
+        })
+      );
+      const d = el("div", "d", v.description);
+      d.tabIndex = 0;
+      s.append(
+        el("p", "m", v.name + " · " + [...v.title].length + " / 140"),
+        el("h1", "", v.title),
+        d,
+        g,
+        el("p", "m", v.tags.length + " " + L.tags + (bad ? " · " + bad + " " + L.long : ""))
+      );
+      return s;
+    };
+    const draw = () => {
+      const v = D.versions[k];
+      $("#two").replaceChildren(card(D.source), card(v));
+      $("#sw").replaceChildren(
+        ...D.versions.map((x, i) => {
+          const b = btn(x.name, () => {
+            k = i;
+            draw();
+          });
+          b.setAttribute("aria-pressed", i === k);
+          return b;
+        })
+      );
+    };
+    draw();
+    $("#act").append(
+      btn(L.use, () => send(L.use + ": " + D.versions[k].name + " (" + D.versions[k].code + ")"), 1),
+      btn(L.change, () => send(L.changeMsg + ": " + D.versions[k].name))
+    );
+    $("#say").textContent = D.labels.note;
+  }
+</script>
