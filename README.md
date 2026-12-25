@@ -7,12 +7,15 @@ Give buyers abroad your listing in their own language, with tags they would real
 - **Choose languages.** See which ones your Etsy shop has turned on.
 - **Translate a listing.** Title, description and 13 tags, with sizes and facts kept.
 - **Check a translation.** Find tags that are too long, lost facts and words that sound wrong.
+- **Translate many listings.** Five at a time, with one word list for your shop.
+- **Answer buyers abroad.** Their message in your language and your reply in theirs.
 
 ## Try it
 
 - "Translate this Etsy listing into German and French."
 - "Which languages can my Etsy shop use?"
 - "Check this Spanish translation of my listing. Are the tags too long?"
+- "Translate this message from a French buyer and help me answer."
 
 ## The window in the chat
 
